@@ -333,3 +333,32 @@ describe('finishedAt ile bitiş zamanı', () => {
     );
   });
 });
+
+describe('finishedAt olmayan eski kayıtlar', () => {
+  const legacyFinished = (state: TimerState): TimerState => ({ ...state, finishedAt: null });
+
+  it('telafi kaydı başlangıç + süreyi bitiş alır; geç fark edilirse şimdiyi aşmaz', () => {
+    const finished = legacyFinished(tick(runningFocus, T0 + FOCUS_MS));
+
+    expect(buildMissedFinishRecord(finished, null, T0 + 10 * FOCUS_MS)?.endedAt).toBe(
+      T0 + FOCUS_MS,
+    );
+    expect(buildMissedFinishRecord(finished, null, T0 + MIN)?.endedAt).toBe(T0 + MIN);
+  });
+
+  it('telafi kaydı mola fazını etiketsiz yazar', () => {
+    const finished = tick(runningBreak, T0 + config.shortBreakSec * 1000);
+
+    expect(buildMissedFinishRecord(finished, 5, T0 + FOCUS_MS)).toMatchObject({
+      type: 'short_break',
+      tagId: null,
+    });
+  });
+
+  it('buildSessionRecord bitiş anını planlanan bitişe sabitler', () => {
+    const next = legacyFinished(tick(runningFocus, T0 + FOCUS_MS));
+    const record = buildSessionRecord(runningFocus, next, null, T0 + 10 * FOCUS_MS);
+
+    expect(record).toMatchObject({ endedAt: T0 + FOCUS_MS, completed: true });
+  });
+});

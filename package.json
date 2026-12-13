@@ -14,6 +14,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "jest",
+    "test:coverage": "jest --ci --coverage",
     "db:generate": "drizzle-kit generate"
   },
   "dependencies": {
@@ -72,6 +73,49 @@
     ],
     "moduleNameMapper": {
       "^@/(.*)$": "<rootDir>/src/$1"
-    }
+    },
+    "collectCoverageFrom": [
+      "src/**/*.{ts,tsx}",
+      "!src/**/index.ts",
+      "!src/db/migrations/**",
+      "!src/db/client.ts",
+      "!src/db/migrate.ts",
+      "!src/db/testing.ts",
+      "!src/features/stats/demoData.ts",
+      "!**/*.d.ts"
+    ],
+    "coverageThreshold": {
+      "global": {
+        "lines": 85,
+        "branches": 75,
+        "functions": 75,
+        "statements": 85
+      },
+      "./src/features/timer/timerMachine.ts": {
+        "lines": 90,
+        "branches": 90
+      },
+      "./src/features/timer/sessionRecorder.ts": {
+        "lines": 90,
+        "branches": 90
+      },
+      "./src/features/habits/streak.ts": {
+        "lines": 90,
+        "branches": 90
+      },
+      "./src/lib/date.ts": {
+        "lines": 90,
+        "branches": 90
+      },
+      "./src/features/stats/aggregate.ts": {
+        "lines": 90,
+        "branches": 90
+      },
+      "./src/features/settings/backup.ts": {
+        "lines": 90,
+        "branches": 90
+      }
+    },
+    "testTimeout": 15000
   }
 }

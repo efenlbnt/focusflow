@@ -12,7 +12,7 @@ Durumlar: ⏳ Bekliyor · 🚧 Devam ediyor · ✅ Tamamlandı · ⏸️ Ertelen
 | 06 | İstatistikler | ✅ Tamamlandı | 2026-12-13 | Simülatörde demo veriyle doğrulandı (bar, donut, 365 günlük ısı haritası tek SVG); ekran görüntüleri docs/media |
 | 07 | Bildirimler ve ayarlar | ✅ Tamamlandı | 2026-12-13 | Dil değişimi simülatörde yeniden başlatmadan doğrulandı; JSON gidiş-dönüş testli. Hatırlatıcı bildirimi gerçek cihazda doğrulanmadı |
 | 08 | Onboarding ve görsel cila | ✅ Tamamlandı | 2026-12-13 | Onboarding simülatörde yalnızca ilk açılışta göründü ve tamamlandı. 60 fps cihazda gözle doğrulanmadı (animasyonlar Reanimated/UI thread) |
-| 09 | Testler, EAS build, README ve yayın | ⏳ Bekliyor | | |
+| 09 | Testler, EAS build, README ve yayın | 🚧 Devam ediyor | 2026-12-13 | Kapsam %89 satır + CI eşiği, README/CHANGELOG, GIF + 6 görsel. APK build EAS kuyruğunda; Release v1.0.0 build bitince |
 
 ## Alınan kararlar
 <!-- Şef: önemli teknik kararları buraya tarihleriyle yaz (ör. "2026-12-01 — Grafik kütüphanesi olarak X seçildi, çünkü ...") -->
@@ -43,6 +43,7 @@ Durumlar: ⏳ Bekliyor · 🚧 Devam ediyor · ✅ Tamamlandı · ⏸️ Ertelen
 - 2026-12-13 — Otomatik sonraki faz kök abonelikle (`autoAdvance`); rehidrasyonla biten fazı ilerletmez; titreşimi ilerletirken kendisi verir.
 - 2026-12-13 — Onboarding: `Stack.Protected` guard (`onboardingCompleted`); bildirim izni son sayfada istenir, reddedilse de devam edilir. `__DEV__` ayarlarında "Onboarding'i sıfırla" (README görselleri için).
 - 2026-12-13 — EAS: `eas.json` (preview = APK), sürüm kaynağı `app.json` (1.0.0). Proje `@efenlbnt/focusflow` olarak bağlandı. `v*` tag'i CI'da Android APK build'ini tetikler (`EXPO_TOKEN` secret).
+- 2026-12-13 — Test kapsamı: CI `npm run test:coverage`; global eşik satır/statement %85, dal/fonksiyon %75; saf mantık dosyalarında (timerMachine, sessionRecorder, streak, date, aggregate, backup) dosya başı %90. `testTimeout` 15 sn (soğuk önbellekte UI testleri).
 - 2026-12-13 — Uygulama ikonu özgün (indigo zemin + odak halkası), SVG kaynaklarından `scripts/generate-icons.mjs` ile üretilir. Kimlik: `com.efenlbnt.focusflow`.
 
 ## Son oturum
