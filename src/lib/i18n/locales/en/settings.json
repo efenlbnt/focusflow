@@ -1,1 +1,12 @@
-{}
+{
+  "dev": {
+    "seed": "Load demo data",
+    "seedConfirmTitle": "Load demo data?",
+    "seedConfirmMessage": "Adds 365 days of sample sessions and habits next to your existing data.",
+    "clear": "Delete all data",
+    "clearConfirmTitle": "Delete all data?",
+    "clearConfirmMessage": "All sessions, habits and tags will be permanently deleted.",
+    "confirm": "Confirm",
+    "error": "Something went wrong. Please try again."
+  }
+}

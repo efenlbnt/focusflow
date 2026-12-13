@@ -1,1 +1,12 @@
-{}
+{
+  "dev": {
+    "seed": "Demo verisi yükle",
+    "seedConfirmTitle": "Demo verisi yüklensin mi?",
+    "seedConfirmMessage": "Mevcut verinin yanına son 365 günlük örnek oturum ve alışkanlıklar eklenir.",
+    "clear": "Tüm veriyi sil",
+    "clearConfirmTitle": "Tüm veri silinsin mi?",
+    "clearConfirmMessage": "Tüm oturumlar, alışkanlıklar ve etiketler kalıcı olarak silinir.",
+    "confirm": "Onayla",
+    "error": "Bir şeyler ters gitti. Lütfen tekrar dene."
+  }
+}

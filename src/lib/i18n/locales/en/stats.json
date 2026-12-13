@@ -1,1 +1,61 @@
-{}
+{
+  "loading": "Loading statistics",
+  "error": {
+    "title": "Couldn't load statistics",
+    "description": "Something went wrong while reading your data. Please try again.",
+    "stale": "Couldn't refresh; showing the last loaded data.",
+    "retry": "Try again"
+  },
+  "duration": {
+    "minutes": "{{minutes}} min",
+    "hours": "{{hours}} h",
+    "hoursMinutes": "{{hours}} h {{minutes}} min"
+  },
+  "summary": {
+    "today": "Focus today",
+    "week": "Focus this week",
+    "completed": "Completed today",
+    "streak": "Best streak",
+    "streakValue_one": "{{count}} day",
+    "streakValue_other": "{{count}} days",
+    "label": "{{title}}: {{value}}"
+  },
+  "empty": {
+    "title": "No focus sessions yet",
+    "description": "Start your first timer and your charts will show up here."
+  },
+  "weekly": {
+    "title": "Weekly focus",
+    "previous": "Previous week",
+    "next": "Next week",
+    "range": "{{from}} – {{to}}",
+    "total": "Total {{total}}",
+    "chartLabel": "Week of {{range}}, total {{total}}; busiest day {{day}}",
+    "chartLabelEmpty": "Week of {{range}}, no focus sessions"
+  },
+  "tags": {
+    "title": "Focus by tag",
+    "subtitle": "Last 30 days",
+    "untagged": "Untagged",
+    "empty": "No focus sessions in the last 30 days.",
+    "chartLabel": "Total {{total}} in the last 30 days",
+    "legendLabel": "{{name}}, {{duration}}, {{percent}} percent",
+    "percent": "{{percent}}%"
+  },
+  "heatmap": {
+    "title": "Last 12 months",
+    "less": "Less",
+    "more": "More",
+    "label": "You focused on {{days}} days in the last 12 months, {{total}} in total"
+  },
+  "productive": {
+    "label": "Your most productive hour: {{from}}–{{to}}"
+  },
+  "habits": {
+    "title": "Habits",
+    "subtitle": "Last 30 days",
+    "empty": "No habits yet. Add your first one in the Habits tab.",
+    "itemLabel": "{{name}}, {{percent}} percent",
+    "percent": "{{percent}}%"
+  }
+}

@@ -1,1 +1,61 @@
-{}
+{
+  "loading": "İstatistikler yükleniyor",
+  "error": {
+    "title": "İstatistikler yüklenemedi",
+    "description": "Veriler okunurken bir sorun oluştu. Biraz sonra tekrar dene.",
+    "stale": "Veriler güncellenemedi; son yüklenen veriler gösteriliyor.",
+    "retry": "Tekrar dene"
+  },
+  "duration": {
+    "minutes": "{{minutes}} dk",
+    "hours": "{{hours}} sa",
+    "hoursMinutes": "{{hours}} sa {{minutes}} dk"
+  },
+  "summary": {
+    "today": "Bugün odak",
+    "week": "Bu hafta odak",
+    "completed": "Bugün tamamlanan",
+    "streak": "En iyi seri",
+    "streakValue_one": "{{count}} gün",
+    "streakValue_other": "{{count}} gün",
+    "label": "{{title}}: {{value}}"
+  },
+  "empty": {
+    "title": "Henüz odak oturumu yok",
+    "description": "İlk zamanlayıcını başlat; grafiklerin burada belirecek."
+  },
+  "weekly": {
+    "title": "Haftalık odak",
+    "previous": "Önceki hafta",
+    "next": "Sonraki hafta",
+    "range": "{{from}} – {{to}}",
+    "total": "Toplam {{total}}",
+    "chartLabel": "{{range}} haftası, toplam {{total}}; en yoğun gün {{day}}",
+    "chartLabelEmpty": "{{range}} haftası, odak oturumu yok"
+  },
+  "tags": {
+    "title": "Etiketlere göre odak",
+    "subtitle": "Son 30 gün",
+    "untagged": "Etiketsiz",
+    "empty": "Son 30 günde odak oturumu yok.",
+    "chartLabel": "Son 30 günde toplam {{total}}",
+    "legendLabel": "{{name}}, {{duration}}, yüzde {{percent}}",
+    "percent": "%{{percent}}"
+  },
+  "heatmap": {
+    "title": "Son 12 ay",
+    "less": "Az",
+    "more": "Çok",
+    "label": "Son 12 ayda {{days}} gün odaklandın, toplam {{total}}"
+  },
+  "productive": {
+    "label": "En verimli saatin: {{from}}–{{to}}"
+  },
+  "habits": {
+    "title": "Alışkanlıklar",
+    "subtitle": "Son 30 gün",
+    "empty": "Henüz alışkanlık yok. Alışkanlıklar sekmesinden ilkini ekle.",
+    "itemLabel": "{{name}}, yüzde {{percent}}",
+    "percent": "%{{percent}}"
+  }
+}

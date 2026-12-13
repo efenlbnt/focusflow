@@ -9,7 +9,7 @@ Durumlar: ⏳ Bekliyor · 🚧 Devam ediyor · ✅ Tamamlandı · ⏸️ Ertelen
 | 03 | Veri katmanı (SQLite + Drizzle) | ✅ Tamamlandı | 2026-12-13 | 4 tablo, migration, 4 repository; repository kapsamı %100. Cihazda migration açılışı henüz gözle doğrulanmadı |
 | 04 | Pomodoro zamanlayıcı | ✅ Tamamlandı | 2026-12-13 | Simülatörde başlat + arka plan doğrulandı (süre doğru). Kapalı uygulamada bildirim gerçek cihazda doğrulanmadı |
 | 05 | Alışkanlık takibi | ✅ Tamamlandı | 2026-12-13 | Streak + tarih kapsamı %100, 3 saat diliminde test; gece yarısı geçişi testli. Ekran simülatörde açıldı, form simülatörde elle doldurulamadı (testle doğrulandı) |
-| 06 | İstatistikler | ⏳ Bekliyor | | |
+| 06 | İstatistikler | ✅ Tamamlandı | 2026-12-13 | Simülatörde demo veriyle doğrulandı (bar, donut, 365 günlük ısı haritası tek SVG); ekran görüntüleri docs/media |
 | 07 | Bildirimler ve ayarlar | ⏳ Bekliyor | | |
 | 08 | Onboarding ve görsel cila | ⏳ Bekliyor | | |
 | 09 | Testler, EAS build, README ve yayın | ⏳ Bekliyor | | |
@@ -37,6 +37,7 @@ Durumlar: ⏳ Bekliyor · 🚧 Devam ediyor · ✅ Tamamlandı · ⏸️ Ertelen
 - 2026-12-13 — Expo Router'da `unstable_settings.initialRouteName = '(tabs)'` zorunlu; yoksa `(dev)` grubu açılış ekranı oluyordu (simülatörde yakalandı).
 - 2026-12-13 — Alışkanlıklar: tarih anahtarı cihazın yerel günü (`YYYY-MM-DD`), anahtar aritmetiği UTC ile (DST güvenli). Hedef dışı günde işaretleme UI'da kapalı; streak hedef dışı günleri atlar, bugün işaretsizken dünkü seri korunur. Sıralama sürükle-bırak yerine uzun bas menüsüyle (ek kütüphane yok).
 - 2026-12-13 — Grafik kütüphanesi (06-T2): yok — grafikler `react-native-svg` ile elle çiziliyor (yeni bağımlılık ve Expo Go riski yok; bar/donut/ısı haritası basit).
+- 2026-12-13 — İstatistikler: odak süresi yalnızca `type = focus` oturumlarının `elapsedSec` toplamı; oturum `startedAt`'in yerel gününe sayılır. Haftanın ilk günü dile göre (tr Pazartesi, diğerleri Pazar). Isı haritası eşikleri 1/25/50/100 dk. Demo verisi (`__DEV__` butonu) deterministik ve İngilizce adlı (README görselleri için).
 - 2026-12-13 — `ios.bundleIdentifier` / `android.package` adım 09'da (EAS) eklenecek.
 
 ## Son oturum
