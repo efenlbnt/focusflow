@@ -1,3 +1,46 @@
+# dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Native
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Metro
+.metro-health-check*
+
+# debug
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# macOS
 .DS_Store
-.env
+
+# local env files
+.env*
+!.env.example
+*.pem
+
+# typescript
+*.tsbuildinfo
+
+# test coverage
+coverage/
+
+# generated native folders
+/ios
+/android
+
+# Claude Code local settings
 .claude/settings.local.json
