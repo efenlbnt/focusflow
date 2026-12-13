@@ -1,1 +1,64 @@
-{}
+{
+  "add": "Alışkanlık ekle",
+  "empty": {
+    "title": "Henüz alışkanlık yok",
+    "description": "Küçük adımlar büyük değişim getirir. Takip etmek istediğin ilk alışkanlığı ekle.",
+    "action": "İlk alışkanlığını ekle"
+  },
+  "days": {
+    "sun": "Paz",
+    "mon": "Pzt",
+    "tue": "Sal",
+    "wed": "Çar",
+    "thu": "Per",
+    "fri": "Cum",
+    "sat": "Cmt"
+  },
+  "streak_one": "{{count}} günlük seri",
+  "streak_other": "{{count}} günlük seri",
+  "noStreak": "seri yok",
+  "status": {
+    "done": "bugün yapıldı",
+    "pending": "bugün yapılmadı",
+    "offDay": "bugün hedef gün değil"
+  },
+  "rowLabel": "{{name}}, {{streak}}, {{status}}",
+  "rowHint": "Düzenlemek için dokun, seçenekler için basılı tut",
+  "checkLabel": "{{name}} bugün yapıldı",
+  "form": {
+    "newTitle": "Yeni alışkanlık",
+    "editTitle": "Alışkanlığı düzenle",
+    "name": "Ad",
+    "namePlaceholder": "Örn. Kitap oku",
+    "icon": "Simge",
+    "color": "Renk",
+    "colorOption": "Renk {{index}}",
+    "days": "Hedef günler",
+    "everyDay": "Her gün",
+    "weekdays": "Hafta içi",
+    "archive": "Arşivle",
+    "delete": "Sil",
+    "deleteTitle": "Alışkanlık silinsin mi?",
+    "deleteMessage": "\"{{name}}\" ve tüm kayıtları kalıcı olarak silinecek.",
+    "errors": {
+      "empty": "Alışkanlığa bir ad ver.",
+      "tooLong": "Ad en fazla {{max}} karakter olabilir.",
+      "noDays": "En az bir hedef gün seç.",
+      "notFound": "Bu alışkanlık artık yok.",
+      "generic": "Bir şeyler ters gitti. Tekrar dene."
+    }
+  },
+  "menu": {
+    "moveUp": "Yukarı taşı",
+    "moveDown": "Aşağı taşı",
+    "archive": "Arşivle"
+  },
+  "archived": {
+    "title": "Arşivlenenler ({{count}})",
+    "restore": "Geri al",
+    "restoreLabel": "{{name}} alışkanlığını geri al"
+  },
+  "errors": {
+    "generic": "İşlem tamamlanamadı. Tekrar dene."
+  }
+}

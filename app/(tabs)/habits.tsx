@@ -1,19 +1,5 @@
-import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
-
-import { Text, useTheme } from '@/ui';
+import { HabitsView } from '@/features/habits/components/HabitsView';
 
 export default function HabitsScreen() {
-  const { colors } = useTheme();
-  const { t } = useTranslation();
-
-  return (
-    <View style={[styles.container, { backgroundColor: colors.background }]}>
-      <Text variant="title">{t('tabs.habits')}</Text>
-    </View>
-  );
+  return <HabitsView />;
 }
-
-const styles = StyleSheet.create({
-  container: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-});

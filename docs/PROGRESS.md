@@ -8,7 +8,7 @@ Durumlar: ⏳ Bekliyor · 🚧 Devam ediyor · ✅ Tamamlandı · ⏸️ Ertelen
 | 02 | Tasarım sistemi ve tema | ✅ Tamamlandı | 2026-12-13 | 8 bileşen + UI kit; simülatörde (Expo Go) light/dark gözle doğrulandı. Ekran görüntüleri kırpılmış ara görseller, nihai görseller adım 09'da |
 | 03 | Veri katmanı (SQLite + Drizzle) | ✅ Tamamlandı | 2026-12-13 | 4 tablo, migration, 4 repository; repository kapsamı %100. Cihazda migration açılışı henüz gözle doğrulanmadı |
 | 04 | Pomodoro zamanlayıcı | ✅ Tamamlandı | 2026-12-13 | Simülatörde başlat + arka plan doğrulandı (süre doğru). Kapalı uygulamada bildirim gerçek cihazda doğrulanmadı |
-| 05 | Alışkanlık takibi | ⏳ Bekliyor | | |
+| 05 | Alışkanlık takibi | ✅ Tamamlandı | 2026-12-13 | Streak + tarih kapsamı %100, 3 saat diliminde test; gece yarısı geçişi testli. Ekran simülatörde açıldı, form simülatörde elle doldurulamadı (testle doğrulandı) |
 | 06 | İstatistikler | ⏳ Bekliyor | | |
 | 07 | Bildirimler ve ayarlar | ⏳ Bekliyor | | |
 | 08 | Onboarding ve görsel cila | ⏳ Bekliyor | | |
@@ -35,6 +35,8 @@ Durumlar: ⏳ Bekliyor · 🚧 Devam ediyor · ✅ Tamamlandı · ⏸️ Ertelen
 - 2026-12-13 — Oturum kaydı: doğal bitiş `completed: true`; ≥60 sn odak yarıda kesilirse `completed: false`; molalar yarıda kesilirse kaydedilmez. `elapsedSec` duraklatma hariç gerçek süredir (istatistikler bunu kullanır). Uygulama kapalıyken biten faz açılışta telafi edilir.
 - 2026-12-13 — Bitiş sesi ayrı ses dosyası yerine faz sonu yerel bildirimiyle gelir (sabit bildirim kimliği → çift bildirim yok); ön planda ek olarak haptic. Bildirim izni ilk başlatmada istenir (adım 08'de onboarding'e taşınacak).
 - 2026-12-13 — Expo Router'da `unstable_settings.initialRouteName = '(tabs)'` zorunlu; yoksa `(dev)` grubu açılış ekranı oluyordu (simülatörde yakalandı).
+- 2026-12-13 — Alışkanlıklar: tarih anahtarı cihazın yerel günü (`YYYY-MM-DD`), anahtar aritmetiği UTC ile (DST güvenli). Hedef dışı günde işaretleme UI'da kapalı; streak hedef dışı günleri atlar, bugün işaretsizken dünkü seri korunur. Sıralama sürükle-bırak yerine uzun bas menüsüyle (ek kütüphane yok).
+- 2026-12-13 — Grafik kütüphanesi (06-T2): yok — grafikler `react-native-svg` ile elle çiziliyor (yeni bağımlılık ve Expo Go riski yok; bar/donut/ısı haritası basit).
 - 2026-12-13 — `ios.bundleIdentifier` / `android.package` adım 09'da (EAS) eklenecek.
 
 ## Son oturum

@@ -8,6 +8,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { db } from '@/db/client';
 import { useDatabaseMigrations } from '@/db/migrate';
+import { useHabitsStore } from '@/features/habits';
 import { useTagsStore } from '@/features/tags';
 import { startSessionRecorder } from '@/features/timer';
 // Derin yol: expo-notifications native modülü barrel'ı import eden testlere girmesin.
@@ -16,7 +17,7 @@ import { configureNotifications } from '@/lib/notifications';
 import { spacing, Text, ThemeProvider, useTheme } from '@/ui';
 
 // Başlangıç rotası açıkça sekmeler; aksi halde router alfabetik olarak önce gelen `(dev)` grubunu açabiliyor.
-export const unstable_settings = { initialRouteName: '(tabs)' };
+export const unstable_settings = { anchor: '(tabs)' };
 
 function RootStack() {
   const { colors, scheme } = useTheme();
@@ -24,6 +25,7 @@ function RootStack() {
   // MigrationGate'in altında çalışır: tablolar hazır, kaydedici ve etiketler güvenle başlar.
   useEffect(() => {
     useTagsStore.getState().load(db).catch(console.warn);
+    useHabitsStore.getState().load(db).catch(console.warn);
     configureNotifications();
     const stopRecorder = startSessionRecorder(db);
     const stopNotifications = startTimerNotifications();

@@ -1,1 +1,64 @@
-{}
+{
+  "add": "Add habit",
+  "empty": {
+    "title": "No habits yet",
+    "description": "Small steps lead to big change. Add the first habit you want to track.",
+    "action": "Add your first habit"
+  },
+  "days": {
+    "sun": "Sun",
+    "mon": "Mon",
+    "tue": "Tue",
+    "wed": "Wed",
+    "thu": "Thu",
+    "fri": "Fri",
+    "sat": "Sat"
+  },
+  "streak_one": "{{count}} day streak",
+  "streak_other": "{{count}} day streak",
+  "noStreak": "no streak",
+  "status": {
+    "done": "done today",
+    "pending": "not done today",
+    "offDay": "not a target day today"
+  },
+  "rowLabel": "{{name}}, {{streak}}, {{status}}",
+  "rowHint": "Tap to edit, long press for options",
+  "checkLabel": "{{name}} done today",
+  "form": {
+    "newTitle": "New habit",
+    "editTitle": "Edit habit",
+    "name": "Name",
+    "namePlaceholder": "e.g. Read a book",
+    "icon": "Icon",
+    "color": "Color",
+    "colorOption": "Color {{index}}",
+    "days": "Target days",
+    "everyDay": "Every day",
+    "weekdays": "Weekdays",
+    "archive": "Archive",
+    "delete": "Delete",
+    "deleteTitle": "Delete habit?",
+    "deleteMessage": "\"{{name}}\" and all its records will be permanently deleted.",
+    "errors": {
+      "empty": "Give the habit a name.",
+      "tooLong": "The name can be at most {{max}} characters.",
+      "noDays": "Pick at least one target day.",
+      "notFound": "This habit no longer exists.",
+      "generic": "Something went wrong. Try again."
+    }
+  },
+  "menu": {
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "archive": "Archive"
+  },
+  "archived": {
+    "title": "Archived ({{count}})",
+    "restore": "Restore",
+    "restoreLabel": "Restore {{name}}"
+  },
+  "errors": {
+    "generic": "Could not complete the action. Try again."
+  }
+}
