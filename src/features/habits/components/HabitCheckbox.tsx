@@ -5,12 +5,13 @@ import { Pressable, StyleSheet } from 'react-native';
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
+  useReducedMotion,
   withSequence,
   withSpring,
   withTiming,
 } from 'react-native-reanimated';
 
-import { useTheme } from '@/ui';
+import { ConfettiBurst, useTheme } from '@/ui';
 import { DISABLED_OPACITY, PRESSED_OPACITY } from '@/ui/components/constants';
 
 export type HabitCheckboxProps = {
@@ -38,6 +39,8 @@ export function HabitCheckbox({
 }: HabitCheckboxProps) {
   const { colors, spacing, radius } = useTheme();
   const [pending, setPending] = useState(false);
+  const [burst, setBurst] = useState(0);
+  const reduceMotion = useReducedMotion();
   const fill = useSharedValue(checked ? 1 : 0);
   const scale = useSharedValue(1);
 
@@ -58,6 +61,7 @@ export function HabitCheckbox({
     onToggle()
       .then((done) => {
         if (done) {
+          if (!reduceMotion) setBurst((count) => count + 1);
           scale.value = withSequence(
             withTiming(PULSE_SCALE, { duration: PULSE_DURATION_MS }),
             withSpring(1),
@@ -110,6 +114,7 @@ export function HabitCheckbox({
           <Ionicons name="checkmark" size={spacing.xl} color={colors.onPrimary} />
         </Animated.View>
       </Animated.View>
+      <ConfettiBurst trigger={burst} color={color} />
     </Pressable>
   );
 }

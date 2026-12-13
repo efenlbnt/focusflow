@@ -58,6 +58,8 @@ export interface ScheduleContent {
   body: string;
   /** Verilirse aynı kimlikle planlanmış önceki bildirimin yerine geçer (çift bildirim oluşmaz). */
   id?: string;
+  /** Bildirim sesi; verilmezse çalar. */
+  sound?: boolean;
 }
 
 /**
@@ -66,14 +68,14 @@ export interface ScheduleContent {
  */
 export async function scheduleAt(
   timestampMs: number,
-  { title, body, id }: ScheduleContent,
+  { title, body, id, sound = true }: ScheduleContent,
 ): Promise<string | null> {
   if (!isSupported || timestampMs <= Date.now()) return null;
   if (!(await ensureNotificationPermission())) return null;
   try {
     return await Notifications.scheduleNotificationAsync({
       identifier: id,
-      content: { title, body, sound: true },
+      content: { title, body, sound },
       trigger: {
         type: Notifications.SchedulableTriggerInputTypes.DATE,
         date: timestampMs,
@@ -82,6 +84,43 @@ export async function scheduleAt(
     });
   } catch (error) {
     warn('Planlama', error);
+    return null;
+  }
+}
+
+export interface DailySchedule extends ScheduleContent {
+  id: string;
+  hour: number;
+  minute: number;
+}
+
+/**
+ * Her gün yerel saatle `hour:minute`'te tekrarlanan bildirim planlar.
+ * Aynı `id` ile yeniden çağrı öncekinin yerine geçer. İzin yoksa ya da planlama başarısızsa null döner.
+ */
+export async function scheduleDaily({
+  id,
+  hour,
+  minute,
+  title,
+  body,
+  sound = true,
+}: DailySchedule): Promise<string | null> {
+  if (!isSupported) return null;
+  if (!(await ensureNotificationPermission())) return null;
+  try {
+    return await Notifications.scheduleNotificationAsync({
+      identifier: id,
+      content: { title, body, sound },
+      trigger: {
+        type: Notifications.SchedulableTriggerInputTypes.DAILY,
+        hour,
+        minute,
+        channelId: DEFAULT_CHANNEL_ID,
+      },
+    });
+  } catch (error) {
+    warn('Günlük planlama', error);
     return null;
   }
 }

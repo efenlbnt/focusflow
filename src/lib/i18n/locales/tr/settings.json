@@ -1,4 +1,92 @@
 {
+  "timer": {
+    "title": "Zamanlayıcı",
+    "focus": "Odak süresi",
+    "focusDecrease": "Odak süresini azalt",
+    "focusIncrease": "Odak süresini artır",
+    "shortBreak": "Kısa mola",
+    "shortBreakDecrease": "Kısa mola süresini azalt",
+    "shortBreakIncrease": "Kısa mola süresini artır",
+    "longBreak": "Uzun mola",
+    "longBreakDecrease": "Uzun mola süresini azalt",
+    "longBreakIncrease": "Uzun mola süresini artır",
+    "interval": "Uzun mola aralığı",
+    "intervalDecrease": "Uzun mola aralığını azalt",
+    "intervalIncrease": "Uzun mola aralığını artır",
+    "autoStart": "Sonraki fazı otomatik başlat",
+    "autoStartHint": "Faz bitince bir sonraki faz kendiliğinden başlar.",
+    "footer": "Süre değişiklikleri sonraki fazda uygulanır."
+  },
+  "units": {
+    "minutes": "{{value}} dk",
+    "rounds": "{{value}} odak"
+  },
+  "feedback": {
+    "title": "Geri bildirim",
+    "sound": "Ses",
+    "haptics": "Titreşim"
+  },
+  "reminder": {
+    "title": "Hatırlatıcı",
+    "enable": "Günlük alışkanlık hatırlatıcısı",
+    "enableHint": "Her gün seçtiğin saatte bildirim gönderir.",
+    "time": "Hatırlatma saati",
+    "hour": "Saat",
+    "hourDecrease": "Saati azalt",
+    "hourIncrease": "Saati artır",
+    "minute": "Dakika",
+    "minuteDecrease": "Dakikayı azalt",
+    "minuteIncrease": "Dakikayı artır",
+    "permissionTitle": "Bildirim izni gerekli",
+    "permissionMessage": "Hatırlatıcıyı açmak için cihaz ayarlarından FocusFlow bildirimlerine izin ver."
+  },
+  "appearance": {
+    "title": "Görünüm",
+    "theme": "Tema",
+    "language": "Dil",
+    "themes": {
+      "system": "Sistem",
+      "light": "Açık",
+      "dark": "Koyu"
+    },
+    "languages": {
+      "system": "Sistem",
+      "tr": "Türkçe",
+      "en": "English"
+    }
+  },
+  "data": {
+    "title": "Veri",
+    "export": "Verileri dışa aktar",
+    "exportHint": "Tüm verini JSON yedeği olarak paylaş.",
+    "exportAction": "Dışa aktar",
+    "exportTitle": "FocusFlow yedeği",
+    "exportError": "Yedek oluşturulamadı. Lütfen tekrar dene.",
+    "import": "Verileri içe aktar",
+    "importHint": "Bir yedek dosyasından geri yükle.",
+    "importAction": "İçe aktar",
+    "importConfirmTitle": "Yedek geri yüklensin mi?",
+    "importTimerWarning": "Çalışan zamanlayıcı sıfırlanacak.",
+    "importConfirmMessage": "Mevcut tüm verilerin yedektekiyle değiştirilecek. Bu işlem geri alınamaz.",
+    "importConfirm": "Geri yükle",
+    "importSuccess": "Yedek geri yüklendi.",
+    "importErrorTitle": "İçe aktarılamadı",
+    "importFailed": "Dosya okunamadı veya geri yüklenemedi. Mevcut verin değişmedi.",
+    "parseError": {
+      "invalidJson": "Dosya geçerli bir JSON değil.",
+      "wrongApp": "Bu dosya bir FocusFlow yedeği değil.",
+      "unsupportedVersion": "Bu yedek sürümü desteklenmiyor.",
+      "invalidShape": "Yedek dosyasının içeriği bozuk."
+    }
+  },
+  "about": {
+    "title": "Hakkında",
+    "app": "Uygulama",
+    "version": "Sürüm",
+    "source": "GitHub'da kaynak kod",
+    "license": "Lisans"
+  },
+  "error": "Bir şeyler ters gitti. Lütfen tekrar dene.",
   "dev": {
     "seed": "Demo verisi yükle",
     "seedConfirmTitle": "Demo verisi yüklensin mi?",
@@ -7,6 +95,9 @@
     "clearConfirmTitle": "Tüm veri silinsin mi?",
     "clearConfirmMessage": "Tüm oturumlar, alışkanlıklar ve etiketler kalıcı olarak silinir.",
     "confirm": "Onayla",
-    "error": "Bir şeyler ters gitti. Lütfen tekrar dene."
+    "error": "Bir şeyler ters gitti. Lütfen tekrar dene.",
+    "title": "Geliştirici",
+    "seedAction": "Yükle",
+    "clearAction": "Sil"
   }
 }

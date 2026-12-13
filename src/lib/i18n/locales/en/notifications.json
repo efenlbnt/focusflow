@@ -15,5 +15,9 @@
       "title": "Long break is over",
       "body": "Time to get back to focus."
     }
+  },
+  "reminder": {
+    "title": "Daily reminder",
+    "body": "Don't forget to check off today's habits."
   }
 }

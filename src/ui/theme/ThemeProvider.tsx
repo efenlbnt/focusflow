@@ -22,10 +22,25 @@ export type Theme = {
 
 const ThemeContext = createContext<Theme | null>(null);
 
-// Tercih şimdilik bellek içinde tutulur; kalıcılık adım 07'deki ayarlar store'u ile gelecek.
-export function ThemeProvider({ children }: { children: ReactNode }) {
+type ThemeProviderProps = {
+  children: ReactNode;
+  /** Verilirse tercih dışarıda tutulur (ör. kalıcı ayarlar); verilmezse bellek içi state kullanılır. */
+  preference?: ThemePreference;
+  onPreferenceChange?: (preference: ThemePreference) => void;
+};
+
+export function ThemeProvider({
+  children,
+  preference: controlled,
+  onPreferenceChange,
+}: ThemeProviderProps) {
   const systemScheme = useColorScheme();
-  const [preference, setThemePreference] = useState<ThemePreference>('system');
+  const [internal, setInternal] = useState<ThemePreference>('system');
+  const preference = controlled ?? internal;
+  const setThemePreference = (next: ThemePreference) => {
+    setInternal(next);
+    onPreferenceChange?.(next);
+  };
 
   const scheme: ThemeScheme =
     preference === 'system' ? (systemScheme === 'dark' ? 'dark' : 'light') : preference;

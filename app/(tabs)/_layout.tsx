@@ -3,6 +3,7 @@ import { Tabs } from 'expo-router/js-tabs';
 import type { ComponentProps } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ColorValue } from 'react-native';
+import { useReducedMotion } from 'react-native-reanimated';
 
 import { useTheme } from '@/ui';
 
@@ -19,10 +20,12 @@ function tabIcon(name: IoniconName) {
 export default function TabsLayout() {
   const { colors } = useTheme();
   const { t } = useTranslation();
+  const reduceMotion = useReducedMotion();
 
   return (
     <Tabs
       screenOptions={{
+        animation: reduceMotion ? 'none' : 'fade',
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.textMuted,
         tabBarStyle: { backgroundColor: colors.surface, borderTopColor: colors.border },

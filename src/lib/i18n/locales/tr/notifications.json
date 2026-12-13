@@ -15,5 +15,9 @@
       "title": "Uzun mola bitti",
       "body": "Odağa dönme zamanı."
     }
+  },
+  "reminder": {
+    "title": "Günlük hatırlatıcı",
+    "body": "Bugünkü alışkanlıklarını işaretlemeyi unutma."
   }
 }

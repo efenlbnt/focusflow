@@ -85,3 +85,27 @@ describe('timerStore eylemleri', () => {
     expect(store().state.finishedAt).toBeNull();
   });
 });
+
+describe('timerStore.setConfig', () => {
+  const longer = { ...config, focusSec: 30 * 60, shortBreakSec: 10 * 60 };
+
+  afterEach(() => useTimerStore.setState({ config }));
+
+  it('idle iken yeni süre mevcut faza hemen uygulanır', () => {
+    store().setConfig(longer);
+
+    expect(store().state.status).toBe('idle');
+    expect(store().state.phaseDurationSec).toBe(30 * 60);
+  });
+
+  it('running iken mevcut faz değişmez, süre bir sonraki fazda uygulanır', () => {
+    store().start();
+    store().setConfig(longer);
+
+    expect(store().state.phaseDurationSec).toBe(config.focusSec);
+
+    store().skip();
+    expect(store().state.phase).toBe('shortBreak');
+    expect(store().state.phaseDurationSec).toBe(10 * 60);
+  });
+});

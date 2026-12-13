@@ -66,6 +66,24 @@ describe('ThemeProvider / useTheme', () => {
     expect(result.current.colors).toBe(lightColors);
   });
 
+  it('preference ve onPreferenceChange verilirse kontrollü çalışır', async () => {
+    const onPreferenceChange = jest.fn();
+    const { result } = await renderHook(() => useTheme(), {
+      wrapper: ({ children }) => (
+        <ThemeProvider preference="dark" onPreferenceChange={onPreferenceChange}>
+          {children}
+        </ThemeProvider>
+      ),
+    });
+
+    expect(result.current.scheme).toBe('dark');
+    await act(async () => {
+      result.current.setThemePreference('light');
+    });
+    expect(onPreferenceChange).toHaveBeenCalledWith('light');
+    expect(result.current.preference).toBe('dark');
+  });
+
   it('sağlayıcı dışında kullanılınca hata fırlatır', async () => {
     // React, render sırasında fırlatılan hatayı konsola da yazar; test çıktısını kirletmesin.
     const consoleError = jest.spyOn(console, 'error').mockImplementation(() => {});

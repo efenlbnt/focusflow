@@ -1,4 +1,92 @@
 {
+  "timer": {
+    "title": "Timer",
+    "focus": "Focus duration",
+    "focusDecrease": "Decrease focus duration",
+    "focusIncrease": "Increase focus duration",
+    "shortBreak": "Short break",
+    "shortBreakDecrease": "Decrease short break duration",
+    "shortBreakIncrease": "Increase short break duration",
+    "longBreak": "Long break",
+    "longBreakDecrease": "Decrease long break duration",
+    "longBreakIncrease": "Increase long break duration",
+    "interval": "Long break interval",
+    "intervalDecrease": "Decrease long break interval",
+    "intervalIncrease": "Increase long break interval",
+    "autoStart": "Auto-start next phase",
+    "autoStartHint": "The next phase starts by itself when one ends.",
+    "footer": "Duration changes apply from the next phase."
+  },
+  "units": {
+    "minutes": "{{value}} min",
+    "rounds": "{{value}} focus"
+  },
+  "feedback": {
+    "title": "Feedback",
+    "sound": "Sound",
+    "haptics": "Haptics"
+  },
+  "reminder": {
+    "title": "Reminder",
+    "enable": "Daily habit reminder",
+    "enableHint": "Sends a notification every day at the time you pick.",
+    "time": "Reminder time",
+    "hour": "Hour",
+    "hourDecrease": "Decrease hour",
+    "hourIncrease": "Increase hour",
+    "minute": "Minute",
+    "minuteDecrease": "Decrease minute",
+    "minuteIncrease": "Increase minute",
+    "permissionTitle": "Notification permission needed",
+    "permissionMessage": "To turn on the reminder, allow FocusFlow notifications in your device settings."
+  },
+  "appearance": {
+    "title": "Appearance",
+    "theme": "Theme",
+    "language": "Language",
+    "themes": {
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "languages": {
+      "system": "System",
+      "tr": "Türkçe",
+      "en": "English"
+    }
+  },
+  "data": {
+    "title": "Data",
+    "export": "Export data",
+    "exportHint": "Share all your data as a JSON backup.",
+    "exportAction": "Export",
+    "exportTitle": "FocusFlow backup",
+    "exportError": "Could not create the backup. Please try again.",
+    "import": "Import data",
+    "importHint": "Restore from a backup file.",
+    "importAction": "Import",
+    "importConfirmTitle": "Restore backup?",
+    "importTimerWarning": "The running timer will be reset.",
+    "importConfirmMessage": "All your current data will be replaced with the backup's. This cannot be undone.",
+    "importConfirm": "Restore",
+    "importSuccess": "Backup restored.",
+    "importErrorTitle": "Import failed",
+    "importFailed": "The file could not be read or restored. Your current data is unchanged.",
+    "parseError": {
+      "invalidJson": "The file is not valid JSON.",
+      "wrongApp": "This file is not a FocusFlow backup.",
+      "unsupportedVersion": "This backup version is not supported.",
+      "invalidShape": "The backup file's contents are corrupted."
+    }
+  },
+  "about": {
+    "title": "About",
+    "app": "App",
+    "version": "Version",
+    "source": "Source code on GitHub",
+    "license": "License"
+  },
+  "error": "Something went wrong. Please try again.",
   "dev": {
     "seed": "Load demo data",
     "seedConfirmTitle": "Load demo data?",
@@ -7,6 +95,9 @@
     "clearConfirmTitle": "Delete all data?",
     "clearConfirmMessage": "All sessions, habits and tags will be permanently deleted.",
     "confirm": "Confirm",
-    "error": "Something went wrong. Please try again."
+    "error": "Something went wrong. Please try again.",
+    "title": "Developer",
+    "seedAction": "Load",
+    "clearAction": "Delete"
   }
 }

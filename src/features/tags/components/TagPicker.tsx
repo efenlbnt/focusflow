@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 
 import { useTimerStore } from '@/features/timer/timerStore';
-import { Chip, useTheme } from '@/ui';
+import { Chip, useListMotion, useTheme } from '@/ui';
 import { DISABLED_OPACITY } from '@/ui/components/constants';
 
 import { useTagsStore } from '../tagsStore';
@@ -18,6 +19,7 @@ export type TagPickerProps = {
 export function TagPicker({ disabled = false }: TagPickerProps) {
   const { t } = useTranslation('timer');
   const { spacing } = useTheme();
+  const listMotion = useListMotion();
   const tags = useTagsStore((store) => store.tags);
   const selectedTagId = useTimerStore((store) => store.selectedTagId);
   const selectTag = useTimerStore((store) => store.selectTag);
@@ -49,13 +51,14 @@ export function TagPicker({ disabled = false }: TagPickerProps) {
             onPress={() => selectTag(null)}
           />
           {tags.map((tag) => (
-            <Chip
-              key={tag.id}
-              label={tag.name}
-              color={tag.color}
-              selected={selectedTagId === tag.id}
-              onPress={() => selectTag(tag.id)}
-            />
+            <Animated.View key={tag.id} {...listMotion}>
+              <Chip
+                label={tag.name}
+                color={tag.color}
+                selected={selectedTagId === tag.id}
+                onPress={() => selectTag(tag.id)}
+              />
+            </Animated.View>
           ))}
           <Chip label={t('tags.manage')} onPress={() => setManagerVisible(true)} />
         </ScrollView>

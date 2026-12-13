@@ -49,13 +49,21 @@ declare module 'i18next' {
   }
 }
 
-const deviceLanguage: AppLanguage = getLocales()[0]?.languageCode === 'tr' ? 'tr' : 'en';
+/** Cihaz dili Türkçe ise 'tr', değilse 'en'. */
+export function getDeviceLanguage(): AppLanguage {
+  return getLocales()[0]?.languageCode === 'tr' ? 'tr' : 'en';
+}
+
+/** Ayarlardaki dil tercihini ('system' dahil) uygulama diline çözer. */
+export function resolveLanguage(preference: AppLanguage | 'system'): AppLanguage {
+  return preference === 'system' ? getDeviceLanguage() : preference;
+}
 
 // Kaynaklar pakete gömülü olduğundan init senkron tamamlanır; ilk render'da çeviriler hazırdır.
 // eslint-disable-next-line import/no-named-as-default-member -- i18next'in belgelenen kullanımı varsayılan örnek üzerindendir.
 void i18n.use(initReactI18next).init({
   resources,
-  lng: deviceLanguage,
+  lng: getDeviceLanguage(),
   fallbackLng: 'en',
   defaultNS: 'common',
   // React Native'de HTML kaçışı gerekmez.

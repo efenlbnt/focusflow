@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { StyleSheet } from 'react-native';
+import Animated, { FadeIn, useReducedMotion } from 'react-native-reanimated';
 
 import { ProgressRing, Text, useTheme, type ColorToken } from '@/ui';
 
@@ -18,11 +19,14 @@ const PHASE_COLOR: Record<TimerPhase, ColorToken> = {
   longBreak: 'phaseLongBreak',
 };
 
+const PHASE_FADE_MS = 250;
+
 const pad = (value: number) => String(value).padStart(2, '0');
 
 export function TimerRing({ state, now, size }: TimerRingProps) {
   const { t } = useTranslation('timer');
   const { spacing } = useTheme();
+  const reduceMotion = useReducedMotion();
 
   const totalMs = state.phaseDurationSec * 1000;
   const remainingMs = getRemainingMs(state, now);
@@ -52,23 +56,31 @@ export function TimerRing({ state, now, size }: TimerRingProps) {
       color={color}
       accessibilityLabel={accessibilityLabel}
     >
-      <Text
-        testID="timer-remaining"
-        variant="timer"
-        numberOfLines={1}
-        adjustsFontSizeToFit
-        // Rakamlar eş genişlikte: saniye değişirken metin sağa sola oynamaz.
-        style={[styles.time, { maxWidth: size - 2 * (strokeWidth + spacing.lg) }]}
+      {/* key=faz: faz değişince içerik yeniden bağlanır ve kısa bir çapraz geçişle belirir. */}
+      <Animated.View
+        key={state.phase}
+        entering={reduceMotion ? undefined : FadeIn.duration(PHASE_FADE_MS)}
+        style={styles.content}
       >
-        {pad(minutes)}:{pad(seconds)}
-      </Text>
-      <Text variant="label" color={color}>
-        {phase}
-      </Text>
+        <Text
+          testID="timer-remaining"
+          variant="timer"
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          // Rakamlar eş genişlikte: saniye değişirken metin sağa sola oynamaz.
+          style={[styles.time, { maxWidth: size - 2 * (strokeWidth + spacing.lg) }]}
+        >
+          {pad(minutes)}:{pad(seconds)}
+        </Text>
+        <Text variant="label" color={color}>
+          {phase}
+        </Text>
+      </Animated.View>
     </ProgressRing>
   );
 }
 
 const styles = StyleSheet.create({
+  content: { alignItems: 'center' },
   time: { fontVariant: ['tabular-nums'], textAlign: 'center' },
 });

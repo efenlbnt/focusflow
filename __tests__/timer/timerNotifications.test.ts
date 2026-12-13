@@ -134,6 +134,7 @@ describe('startTimerNotifications', () => {
       id: 'timer-phase-end',
       title: i18n.t('notifications:phaseEnd.focus.title'),
       body: i18n.t('notifications:phaseEnd.focus.body'),
+      sound: true,
     });
 
     for (const elapsed of [1000, 2000, 3000]) {

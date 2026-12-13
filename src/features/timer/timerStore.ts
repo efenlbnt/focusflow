@@ -55,14 +55,27 @@ export const useTimerStore = create<TimerStore>()(
           apply(machine.reset);
         },
         selectTag: (id) => set({ selectedTagId: id }),
-        // Adım 07: ayarlar store'u besler.
-        setConfig: (config) => set({ config }),
+        // Ayarlar store'u besler. Idle faz hemen yeni süreyi alır; running/paused/finished faz değişmez,
+        // yeni süre bir sonraki fazda uygulanır.
+        setConfig: (config) => {
+          const prev = get().config;
+          if (
+            prev.focusSec === config.focusSec &&
+            prev.shortBreakSec === config.shortBreakSec &&
+            prev.longBreakSec === config.longBreakSec &&
+            prev.longBreakInterval === config.longBreakInterval
+          ) {
+            return;
+          }
+          set({ config });
+          if (get().state.status === 'idle') apply(machine.reset);
+        },
       };
     },
     {
       name: 'timer',
       storage: createJSONStorage(() => Storage),
-      // Config kalıcı değil: adım 07'de ayarlar store'undan gelecek.
+      // Config kalıcı değil: ayarlar store'undan gelir.
       partialize: ({ state, selectedTagId }) => ({ state, selectedTagId }),
       // Uygulama kapalıyken süre dolduysa açılışta finished'a geç.
       version: 1,

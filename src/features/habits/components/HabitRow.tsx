@@ -1,9 +1,17 @@
+import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
+import Animated, {
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withSequence,
+  withTiming,
+} from 'react-native-reanimated';
 
 import type { Habit } from '@/db';
 import { db } from '@/db/client';
-import { Text, useTheme } from '@/ui';
+import { Text, useListMotion, useTheme } from '@/ui';
 import { PRESSED_OPACITY } from '@/ui/components/constants';
 
 import { useHabitsStore } from '../habitsStore';
@@ -22,6 +30,8 @@ const WEEK_DAYS = 7;
 // Kullanıcının seçtiği renk üzerine eklenen yarı saydam arka plan (onaltılık alfa ~%15).
 const ICON_BACKGROUND_ALPHA = '26';
 // Boş işaret kümesi paylaşılır; her render'da yeni Set oluşup gereksiz render tetiklenmesin.
+const POP_SCALE = 1.2;
+const POP_HALF_MS = 100;
 const EMPTY_DONE: ReadonlySet<string> = new Set();
 
 export function HabitRow({ habit, todayKey, onEdit, onOpenMenu }: HabitRowProps) {
@@ -29,11 +39,29 @@ export function HabitRow({ habit, todayKey, onEdit, onOpenMenu }: HabitRowProps)
   const { colors, spacing, radius, shadows } = useTheme();
   const doneDates = useHabitsStore((store) => store.doneByHabit[habit.id] ?? EMPTY_DONE);
   const toggleToday = useHabitsStore((store) => store.toggleToday);
+  const listMotion = useListMotion();
+  const reduceMotion = useReducedMotion();
+  const popScale = useSharedValue(1);
+  const popStyle = useAnimatedStyle(() => ({ transform: [{ scale: popScale.value }] }));
 
   const isTargetToday = isTargetDay(habit.targetDays, todayKey);
   const doneToday = doneDates.has(todayKey);
   const streak = currentStreak(doneDates, habit.targetDays, todayKey);
   const days = lastNDays(doneDates, habit.targetDays, todayKey, WEEK_DAYS);
+
+  // Seri yalnızca bir artınca (ilk yükleme sıçraması hariç) kısa bir "pop" oynar.
+  const previousStreak = useRef(streak);
+  useEffect(() => {
+    if (streak === previousStreak.current + 1 && !reduceMotion) {
+      popScale.set(
+        withSequence(
+          withTiming(POP_SCALE, { duration: POP_HALF_MS }),
+          withTiming(1, { duration: POP_HALF_MS }),
+        ),
+      );
+    }
+    previousStreak.current = streak;
+  }, [streak, reduceMotion, popScale]);
 
   const status = !isTargetToday
     ? t('status.offDay')
@@ -43,7 +71,8 @@ export function HabitRow({ habit, todayKey, onEdit, onOpenMenu }: HabitRowProps)
   const streakText = streak > 0 ? t('streak', { count: streak }) : t('noStreak');
 
   return (
-    <View
+    <Animated.View
+      {...listMotion}
       style={[
         styles.row,
         shadows.sm,
@@ -90,9 +119,11 @@ export function HabitRow({ habit, todayKey, onEdit, onOpenMenu }: HabitRowProps)
           </Text>
           <View style={[styles.meta, { gap: spacing.sm }]}>
             {streak > 0 ? (
-              <Text variant="caption" color="textMuted">
-                {`🔥 ${streak}`}
-              </Text>
+              <Animated.View style={popStyle}>
+                <Text variant="caption" color="textMuted">
+                  {`🔥 ${streak}`}
+                </Text>
+              </Animated.View>
             ) : null}
             <WeekDots days={days} color={habit.color} />
           </View>
@@ -105,7 +136,7 @@ export function HabitRow({ habit, todayKey, onEdit, onOpenMenu }: HabitRowProps)
         accessibilityLabel={t('checkLabel', { name: habit.name })}
         onToggle={() => toggleToday(db, habit.id, todayKey)}
       />
-    </View>
+    </Animated.View>
   );
 }
 

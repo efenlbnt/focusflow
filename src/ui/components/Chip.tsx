@@ -10,17 +10,25 @@ export type ChipProps = {
   selected?: boolean;
   /** Nokta ve seçili kenarlık rengi (ör. veritabanından gelen etiket rengi). */
   color?: string;
+  /** Varsayılan 'button'; radiogroup içinde 'radio' verilir (seçili durum `checked` olarak bildirilir). */
+  accessibilityRole?: 'button' | 'radio';
 };
 
 const BORDER_WIDTH = 1.5;
 
-export function Chip({ label, onPress, selected = false, color }: ChipProps) {
+export function Chip({
+  label,
+  onPress,
+  selected = false,
+  color,
+  accessibilityRole = 'button',
+}: ChipProps) {
   const { colors, spacing, radius } = useTheme();
 
   return (
     <Pressable
-      accessibilityRole="button"
-      accessibilityState={{ selected }}
+      accessibilityRole={accessibilityRole}
+      accessibilityState={accessibilityRole === 'radio' ? { checked: selected } : { selected }}
       // Görsel yükseklik 36pt; hitSlop ile dokunma alanı 44pt'ye tamamlanır.
       hitSlop={{ top: spacing.xs, bottom: spacing.xs }}
       onPress={onPress}

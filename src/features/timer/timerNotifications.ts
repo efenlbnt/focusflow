@@ -1,5 +1,6 @@
 // Faz bitiş anına yerel bildirim planlar; zamanlayıcı running'den çıkınca iptal eder.
 // Karar saf fonksiyondadır (`planNotification`); `startTimerNotifications` yalnızca store'u dinleyip uygular.
+import { useSettingsStore } from '@/features/settings/settingsStore';
 import i18n from '@/lib/i18n';
 import { cancel, scheduleAt } from '@/lib/notifications';
 
@@ -45,6 +46,7 @@ export function startTimerNotifications(): () => void {
             id: TIMER_NOTIFICATION_ID,
             title: i18n.t(`notifications:phaseEnd.${plan.phase}.title`),
             body: i18n.t(`notifications:phaseEnd.${plan.phase}.body`),
+            sound: useSettingsStore.getState().soundEnabled,
           }),
     );
   };

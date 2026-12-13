@@ -10,7 +10,7 @@ Durumlar: ⏳ Bekliyor · 🚧 Devam ediyor · ✅ Tamamlandı · ⏸️ Ertelen
 | 04 | Pomodoro zamanlayıcı | ✅ Tamamlandı | 2026-12-13 | Simülatörde başlat + arka plan doğrulandı (süre doğru). Kapalı uygulamada bildirim gerçek cihazda doğrulanmadı |
 | 05 | Alışkanlık takibi | ✅ Tamamlandı | 2026-12-13 | Streak + tarih kapsamı %100, 3 saat diliminde test; gece yarısı geçişi testli. Ekran simülatörde açıldı, form simülatörde elle doldurulamadı (testle doğrulandı) |
 | 06 | İstatistikler | ✅ Tamamlandı | 2026-12-13 | Simülatörde demo veriyle doğrulandı (bar, donut, 365 günlük ısı haritası tek SVG); ekran görüntüleri docs/media |
-| 07 | Bildirimler ve ayarlar | ⏳ Bekliyor | | |
+| 07 | Bildirimler ve ayarlar | ✅ Tamamlandı | 2026-12-13 | Dil değişimi simülatörde yeniden başlatmadan doğrulandı; JSON gidiş-dönüş testli. Hatırlatıcı bildirimi gerçek cihazda doğrulanmadı |
 | 08 | Onboarding ve görsel cila | ⏳ Bekliyor | | |
 | 09 | Testler, EAS build, README ve yayın | ⏳ Bekliyor | | |
 
@@ -38,7 +38,10 @@ Durumlar: ⏳ Bekliyor · 🚧 Devam ediyor · ✅ Tamamlandı · ⏸️ Ertelen
 - 2026-12-13 — Alışkanlıklar: tarih anahtarı cihazın yerel günü (`YYYY-MM-DD`), anahtar aritmetiği UTC ile (DST güvenli). Hedef dışı günde işaretleme UI'da kapalı; streak hedef dışı günleri atlar, bugün işaretsizken dünkü seri korunur. Sıralama sürükle-bırak yerine uzun bas menüsüyle (ek kütüphane yok).
 - 2026-12-13 — Grafik kütüphanesi (06-T2): yok — grafikler `react-native-svg` ile elle çiziliyor (yeni bağımlılık ve Expo Go riski yok; bar/donut/ısı haritası basit).
 - 2026-12-13 — İstatistikler: odak süresi yalnızca `type = focus` oturumlarının `elapsedSec` toplamı; oturum `startedAt`'in yerel gününe sayılır. Haftanın ilk günü dile göre (tr Pazartesi, diğerleri Pazar). Isı haritası eşikleri 1/25/50/100 dk. Demo verisi (`__DEV__` butonu) deterministik ve İngilizce adlı (README görselleri için).
-- 2026-12-13 — `ios.bundleIdentifier` / `android.package` adım 09'da (EAS) eklenecek.
+- 2026-12-13 — Ayarlar: Zustand `persist` (kv-store); süre değişikliği idle fazda hemen, çalışan fazda sonraki fazda uygulanır. `ThemeProvider` kontrollü prop'larla store'a kök layout'ta bağlanır (`src/ui` → `src/features` bağımlılığı yok). Açılış, migration + ayar rehidrasyonu bitene kadar bekler (tema/dil titremesi yok).
+- 2026-12-13 — Yedekleme: JSON dışa aktarma (`expo-file-system` + `expo-sharing`), içe aktarma (`expo-document-picker`) elle yazılmış doğrulama (zod yok) + tek transaction; içe aktarma çalışan zamanlayıcıyı sıfırlar ve geçersiz seçili etiketi temizler.
+- 2026-12-13 — Otomatik sonraki faz kök abonelikle (`autoAdvance`); rehidrasyonla biten fazı ilerletmez; titreşimi ilerletirken kendisi verir.
+- 2026-12-13 — Uygulama ikonu özgün (indigo zemin + odak halkası), SVG kaynaklarından `scripts/generate-icons.mjs` ile üretilir. Kimlik: `com.efenlbnt.focusflow`.
 
 ## Son oturum
 <!-- Şef: her oturum sonunda 2-3 satırlık özet ve sıradaki adımı yaz -->

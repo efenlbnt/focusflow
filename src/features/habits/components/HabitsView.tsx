@@ -2,10 +2,11 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 
 import type { Habit } from '@/db';
 import { db } from '@/db/client';
-import { Button, EmptyState, IconButton, Text, useTheme } from '@/ui';
+import { Button, EmptyState, IconButton, Text, useListMotion, useTheme } from '@/ui';
 import { MIN_TOUCH_TARGET, PRESSED_OPACITY } from '@/ui/components/constants';
 
 import { useHabitsStore } from '../habitsStore';
@@ -21,6 +22,7 @@ export function HabitsView() {
   const { t } = useTranslation('habits');
   const { colors, spacing, radius } = useTheme();
   const todayKey = useTodayKey();
+  const listMotion = useListMotion();
   const habits = useHabitsStore((store) => store.habits);
   const archivedHabits = useHabitsStore((store) => store.archivedHabits);
   const loaded = useHabitsStore((store) => store.loaded);
@@ -108,8 +110,9 @@ export function HabitsView() {
             </Pressable>
             {archiveOpen
               ? archivedHabits.map((habit) => (
-                  <View
+                  <Animated.View
                     key={habit.id}
+                    {...listMotion}
                     style={[
                       styles.archivedRow,
                       {
@@ -133,7 +136,7 @@ export function HabitsView() {
                         unarchiveHabit(db, habit.id).catch(showError);
                       }}
                     />
-                  </View>
+                  </Animated.View>
                 ))
               : null}
           </View>
