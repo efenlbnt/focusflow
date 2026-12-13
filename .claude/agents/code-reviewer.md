@@ -2,6 +2,7 @@
 name: code-reviewer
 description: Bir adım bittikten sonra değişiklikleri (git diff) doğruluk, mimari kurallara uyum, test kapsamı ve güvenlik açısından inceler. Kod yazmaz, sadece bulgu raporlar.
 tools: Read, Grep, Glob, Bash
+model: opus
 skills:
   - karpathy-guidelines
 ---

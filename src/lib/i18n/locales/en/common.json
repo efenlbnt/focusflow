@@ -1,0 +1,19 @@
+{
+  "tabs": {
+    "focus": "Focus",
+    "habits": "Habits",
+    "stats": "Stats",
+    "settings": "Settings"
+  },
+  "common": {
+    "close": "Close",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "add": "Add"
+  },
+  "errors": {
+    "databaseInit": "Could not prepare the database: {{message}}"
+  }
+}

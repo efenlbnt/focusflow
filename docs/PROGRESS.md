@@ -6,8 +6,8 @@ Durumlar: ⏳ Bekliyor · 🚧 Devam ediyor · ✅ Tamamlandı · ⏸️ Ertelen
 |---|---|---|---|---|
 | 01 | Proje iskeleti ve CI | ✅ Tamamlandı | 2026-12-13 | Expo SDK 58; Expo Go/simülatörde gözle açılış henüz denenmedi (bundle export doğrulandı) |
 | 02 | Tasarım sistemi ve tema | ✅ Tamamlandı | 2026-12-13 | 8 bileşen + UI kit; simülatörde (Expo Go) light/dark gözle doğrulandı. Ekran görüntüleri kırpılmış ara görseller, nihai görseller adım 09'da |
-| 03 | Veri katmanı (SQLite + Drizzle) | ⏳ Bekliyor | | |
-| 04 | Pomodoro zamanlayıcı | ⏳ Bekliyor | | |
+| 03 | Veri katmanı (SQLite + Drizzle) | ✅ Tamamlandı | 2026-12-13 | 4 tablo, migration, 4 repository; repository kapsamı %100. Cihazda migration açılışı henüz gözle doğrulanmadı |
+| 04 | Pomodoro zamanlayıcı | ✅ Tamamlandı | 2026-12-13 | Simülatörde başlat + arka plan doğrulandı (süre doğru). Kapalı uygulamada bildirim gerçek cihazda doğrulanmadı |
 | 05 | Alışkanlık takibi | ⏳ Bekliyor | | |
 | 06 | İstatistikler | ⏳ Bekliyor | | |
 | 07 | Bildirimler ve ayarlar | ⏳ Bekliyor | | |
@@ -25,6 +25,16 @@ Durumlar: ⏳ Bekliyor · 🚧 Devam ediyor · ✅ Tamamlandı · ⏸️ Ertelen
 - 2026-12-13 — `Sheet` ek kütüphanesiz (RN `Modal` + Reanimated giriş); sürükleyerek kapatma ve klavye kaçınma yok (gerekirse adım 05/08).
 - 2026-12-13 — Jest'te Reanimated için resmi `react-native-reanimated/jest/resolver` kullanılıyor.
 - 2026-12-13 — `(dev)` rota grubu `__DEV__` dışında ana sayfaya yönlendirir; adım 09'da web export çıktısında `/ui-kit` kontrol edilecek.
+- 2026-12-13 — Veri katmanı: `expo-sqlite` + Drizzle; migration'lar `npm run db:generate` ile `src/db/migrations/` altına üretilir (commit edilir), açılışta `useMigrations` ile çalışır. Yeni migration sonrası Metro `npx expo start -c` ile başlatılmalı (`.sql` inline-import önbelleği).
+- 2026-12-13 — Test stratejisi (03-T3): repository testleri Node'da gerçek SQLite ile (`better-sqlite3` bellek içi + aynı migration dosyaları, `src/db/testing.ts`). Repository'ler global `db` import etmez; `db: Database` ilk parametredir.
+- 2026-12-13 — Şema kararları: integer autoincrement id; zaman damgaları epoch ms; `targetDays` 0 = Pazar … 6 = Cumartesi; oturum aralığı `startedAt` üzerinden `[from, to)` (gece yarısını aşan oturum başladığı güne sayılır); `tags.name` unique değil.
+- 2026-12-13 — Web demosu kapsam dışı: expo-sqlite web'de wasm + COOP/COEP başlıkları ister, GitHub Pages veremez (BACKLOG'a yazıldı). Dağıtım hedefi APK.
+- 2026-12-13 — Plan değişikliği: i18n altyapısı (07-T4) adım 04 öncesine çekildi; ekranlar baştan `t()` ile yazılıyor. Adım 07'de yalnızca dil ayarı ve kalıcılığı kalıyor.
+- 2026-12-13 — Kalıcı store'lar (zamanlayıcı, ayarlar): Zustand `persist` + `expo-sqlite/kv-store` (ek native paket yok).
+- 2026-12-13 — Zamanlayıcı: saf durum makinesi (`timerMachine.ts`, `Date.now()` çağırmaz) + Zustand store; UI'daki 250 ms interval yalnızca yeniden çizim içindir. `pause`/`skip`/`reset` önce `tick` yapar. Otomatik sonraki faz yok (adım 07 ayarı).
+- 2026-12-13 — Oturum kaydı: doğal bitiş `completed: true`; ≥60 sn odak yarıda kesilirse `completed: false`; molalar yarıda kesilirse kaydedilmez. `elapsedSec` duraklatma hariç gerçek süredir (istatistikler bunu kullanır). Uygulama kapalıyken biten faz açılışta telafi edilir.
+- 2026-12-13 — Bitiş sesi ayrı ses dosyası yerine faz sonu yerel bildirimiyle gelir (sabit bildirim kimliği → çift bildirim yok); ön planda ek olarak haptic. Bildirim izni ilk başlatmada istenir (adım 08'de onboarding'e taşınacak).
+- 2026-12-13 — Expo Router'da `unstable_settings.initialRouteName = '(tabs)'` zorunlu; yoksa `(dev)` grubu açılış ekranı oluyordu (simülatörde yakalandı).
 - 2026-12-13 — `ios.bundleIdentifier` / `android.package` adım 09'da (EAS) eklenecek.
 
 ## Son oturum

@@ -2,6 +2,7 @@
 name: rn-ui
 description: Tasarım sistemini (tema, tipografi, bileşenler), ekranları ve Reanimated animasyonlarını yazar.
 tools: Read, Write, Edit, Grep, Glob, Bash
+model: sonnet
 skills:
   - karpathy-guidelines
 ---

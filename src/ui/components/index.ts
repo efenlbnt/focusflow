@@ -6,3 +6,4 @@ export { IconButton, type IconButtonProps } from './IconButton';
 export { ProgressRing, type ProgressRingProps } from './ProgressRing';
 export { Sheet, type SheetProps } from './Sheet';
 export { Text, type TextProps } from './Text';
+export { TextField, type TextFieldProps } from './TextField';

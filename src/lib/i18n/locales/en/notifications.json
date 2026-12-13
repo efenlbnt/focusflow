@@ -1,0 +1,19 @@
+{
+  "channel": {
+    "default": "General"
+  },
+  "phaseEnd": {
+    "focus": {
+      "title": "Focus complete",
+      "body": "Time for a break. Rest a little."
+    },
+    "shortBreak": {
+      "title": "Break is over",
+      "body": "Time to get back to focus."
+    },
+    "longBreak": {
+      "title": "Long break is over",
+      "body": "Time to get back to focus."
+    }
+  }
+}

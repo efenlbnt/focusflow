@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Modal, Pressable, StyleSheet, View } from 'react-native';
 import Animated, { SlideInDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -11,19 +12,13 @@ export type SheetProps = {
   /** Karartmaya dokununca ve Android geri tuşunda çağrılır. */
   onClose: () => void;
   title?: string;
-  /** Karartmanın ekran okuyucu etiketi. */
+  /** Karartmanın ekran okuyucu etiketi; verilmezse `common.close` çevirisi kullanılır. */
   closeLabel?: string;
   children: ReactNode;
 };
 
-export function Sheet({
-  visible,
-  onClose,
-  title,
-  // TODO(adım 07): varsayılan i18n anahtarına taşınacak.
-  closeLabel = 'Kapat',
-  children,
-}: SheetProps) {
+export function Sheet({ visible, onClose, title, closeLabel, children }: SheetProps) {
+  const { t } = useTranslation();
   const { colors, spacing, radius, shadows } = useTheme();
   const insets = useSafeAreaInsets();
 
@@ -32,7 +27,7 @@ export function Sheet({
       <View accessibilityViewIsModal onAccessibilityEscape={onClose} style={styles.container}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={closeLabel}
+          accessibilityLabel={closeLabel ?? t('common.close')}
           onPress={onClose}
           style={[StyleSheet.absoluteFill, { backgroundColor: colors.overlay }]}
         />

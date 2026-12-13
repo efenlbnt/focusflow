@@ -6,3 +6,5 @@ Kapsam dışı ama ileride yapılabilecek fikirler.
 - Live Activity / Dynamic Island zamanlayıcı
 - Bulut senkron (Supabase)
 - Odak sırasında uygulama engelleme
+- Web demosu (expo-sqlite web: wasm + COOP/COEP başlıkları gerekir; GitHub Pages yerine başlık ayarlanabilen bir barındırma ister)
+- Etiket adlarında Türkçe duyarlı sıralama (SQLite varsayılanı BINARY)

@@ -1,17 +1,5 @@
-import { StyleSheet, View } from 'react-native';
-
-import { Text, useTheme } from '@/ui';
+import { FocusTimer } from '@/features/timer/components/FocusTimer';
 
 export default function FocusScreen() {
-  const { colors } = useTheme();
-
-  return (
-    <View style={[styles.container, { backgroundColor: colors.background }]}>
-      <Text variant="title">Odak</Text>
-    </View>
-  );
+  return <FocusTimer />;
 }
-
-const styles = StyleSheet.create({
-  container: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-});

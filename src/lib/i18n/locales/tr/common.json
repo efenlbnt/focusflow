@@ -1,0 +1,19 @@
+{
+  "tabs": {
+    "focus": "Odak",
+    "habits": "Alışkanlıklar",
+    "stats": "İstatistik",
+    "settings": "Ayarlar"
+  },
+  "common": {
+    "close": "Kapat",
+    "cancel": "Vazgeç",
+    "save": "Kaydet",
+    "delete": "Sil",
+    "edit": "Düzenle",
+    "add": "Ekle"
+  },
+  "errors": {
+    "databaseInit": "Veritabanı hazırlanamadı: {{message}}"
+  }
+}

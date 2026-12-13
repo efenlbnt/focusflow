@@ -2,6 +2,7 @@
 name: rn-architect
 description: Expo/React Native proje iskeletini, expo-router yapısını, TypeScript/ESLint ayarlarını, CI ve EAS Build yapılandırmasını kurar; mimari kararları verir.
 tools: Read, Write, Edit, Grep, Glob, Bash
+model: sonnet
 skills:
   - karpathy-guidelines
 ---

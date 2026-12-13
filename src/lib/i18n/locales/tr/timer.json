@@ -1,0 +1,46 @@
+{
+  "phase": {
+    "focus": "Odak",
+    "shortBreak": "Kısa mola",
+    "longBreak": "Uzun mola"
+  },
+  "actions": {
+    "start": "Başlat",
+    "pause": "Duraklat",
+    "resume": "Devam",
+    "nextPhase": "Sonraki faz",
+    "skip": "Fazı atla",
+    "reset": "Sıfırla"
+  },
+  "duration": {
+    "minutes_one": "{{count}} dakika",
+    "minutes_other": "{{count}} dakika",
+    "seconds_one": "{{count}} saniye",
+    "seconds_other": "{{count}} saniye"
+  },
+  "ringLabel": "{{phase}}, {{minutes}} {{seconds}} kaldı",
+  "ringLabelFinished": "{{phase}} tamamlandı",
+  "cycleLabel": "Uzun molaya kadar {{total}} odaktan {{completed}} tanesi tamamlandı",
+  "tags": {
+    "untagged": "Etiketsiz",
+    "manage": "+ Etiket",
+    "title": "Etiketler",
+    "empty": "Henüz etiket yok. Odak oturumlarını gruplamak için bir etiket ekle.",
+    "new": "Yeni etiket",
+    "editTitle": "Etiketi düzenle",
+    "nameLabel": "Etiket adı",
+    "namePlaceholder": "ör. Çalışma",
+    "colorLabel": "Renk",
+    "colorOption": "Renk {{index}} / {{total}}",
+    "editLabel": "{{name}} etiketini düzenle",
+    "deleteLabel": "{{name}} etiketini sil",
+    "deleteTitle": "Etiket silinsin mi?",
+    "deleteMessage": "“{{name}}” silinecek. Bu etiketle kaydedilmiş oturumlar etiketsiz kalır.",
+    "errors": {
+      "empty": "Etiket adı boş olamaz.",
+      "tooLong": "Etiket adı en fazla {{max}} karakter olabilir.",
+      "notFound": "Bu etiket artık yok.",
+      "generic": "İşlem tamamlanamadı. Lütfen tekrar dene."
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "channel": {
+    "default": "Genel"
+  },
+  "phaseEnd": {
+    "focus": {
+      "title": "Odak tamamlandı",
+      "body": "Mola zamanı. Biraz dinlen."
+    },
+    "shortBreak": {
+      "title": "Mola bitti",
+      "body": "Odağa dönme zamanı."
+    },
+    "longBreak": {
+      "title": "Uzun mola bitti",
+      "body": "Odağa dönme zamanı."
+    }
+  }
+}

@@ -2,6 +2,7 @@
 name: docs-writer
 description: README, CHANGELOG, mimari diyagram ve kod içi dokümantasyonu yazar. Portfolyo için README'yi işverenin 30 saniyede anlayacağı hale getirir.
 tools: Read, Write, Edit, Grep, Glob, Bash
+model: sonnet
 skills:
   - karpathy-guidelines
 ---

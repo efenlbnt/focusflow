@@ -1,0 +1,46 @@
+{
+  "phase": {
+    "focus": "Focus",
+    "shortBreak": "Short break",
+    "longBreak": "Long break"
+  },
+  "actions": {
+    "start": "Start",
+    "pause": "Pause",
+    "resume": "Resume",
+    "nextPhase": "Next phase",
+    "skip": "Skip phase",
+    "reset": "Reset"
+  },
+  "duration": {
+    "minutes_one": "{{count}} minute",
+    "minutes_other": "{{count}} minutes",
+    "seconds_one": "{{count}} second",
+    "seconds_other": "{{count}} seconds"
+  },
+  "ringLabel": "{{phase}}, {{minutes}} {{seconds}} remaining",
+  "ringLabelFinished": "{{phase}} finished",
+  "cycleLabel": "{{completed}} of {{total}} focus sessions completed until the long break",
+  "tags": {
+    "untagged": "No tag",
+    "manage": "+ Tag",
+    "title": "Tags",
+    "empty": "No tags yet. Add one to group your focus sessions.",
+    "new": "New tag",
+    "editTitle": "Edit tag",
+    "nameLabel": "Tag name",
+    "namePlaceholder": "e.g. Study",
+    "colorLabel": "Color",
+    "colorOption": "Color {{index}} of {{total}}",
+    "editLabel": "Edit tag {{name}}",
+    "deleteLabel": "Delete tag {{name}}",
+    "deleteTitle": "Delete this tag?",
+    "deleteMessage": "“{{name}}” will be deleted. Sessions recorded with it will become untagged.",
+    "errors": {
+      "empty": "Tag name can't be empty.",
+      "tooLong": "Tag name can be at most {{max}} characters.",
+      "notFound": "This tag no longer exists.",
+      "generic": "Something went wrong. Please try again."
+    }
+  }
+}

@@ -1,6 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Tabs } from 'expo-router/js-tabs';
 import type { ComponentProps } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { ColorValue } from 'react-native';
 
 import { useTheme } from '@/ui';
@@ -15,9 +16,9 @@ function tabIcon(name: IoniconName) {
   return TabIcon;
 }
 
-// TODO(adım 07): başlıklar i18n anahtarlarına taşınacak.
 export default function TabsLayout() {
   const { colors } = useTheme();
+  const { t } = useTranslation();
 
   return (
     <Tabs
@@ -30,18 +31,21 @@ export default function TabsLayout() {
         sceneStyle: { backgroundColor: colors.background },
       }}
     >
-      <Tabs.Screen name="index" options={{ title: 'Odak', tabBarIcon: tabIcon('timer-outline') }} />
+      <Tabs.Screen
+        name="index"
+        options={{ title: t('tabs.focus'), tabBarIcon: tabIcon('timer-outline') }}
+      />
       <Tabs.Screen
         name="habits"
-        options={{ title: 'Alışkanlıklar', tabBarIcon: tabIcon('checkbox-outline') }}
+        options={{ title: t('tabs.habits'), tabBarIcon: tabIcon('checkbox-outline') }}
       />
       <Tabs.Screen
         name="stats"
-        options={{ title: 'İstatistik', tabBarIcon: tabIcon('stats-chart-outline') }}
+        options={{ title: t('tabs.stats'), tabBarIcon: tabIcon('stats-chart-outline') }}
       />
       <Tabs.Screen
         name="settings"
-        options={{ title: 'Ayarlar', tabBarIcon: tabIcon('settings-outline') }}
+        options={{ title: t('tabs.settings'), tabBarIcon: tabIcon('settings-outline') }}
       />
     </Tabs>
   );

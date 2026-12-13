@@ -2,6 +2,7 @@
 name: state-data
 description: Drizzle şeması, migration'lar, repository fonksiyonları, Zustand store'ları ve saf iş mantığı fonksiyonlarını (zamanlayıcı, streak, istatistik) yazar.
 tools: Read, Write, Edit, Grep, Glob, Bash
+model: sonnet
 skills:
   - karpathy-guidelines
 ---

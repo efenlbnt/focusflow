@@ -2,6 +2,7 @@
 name: rn-test
 description: Saf mantık için Jest birim testleri, bileşen/ekran için React Native Testing Library testleri yazar; mock'ları (sqlite, notifications, haptics) yönetir.
 tools: Read, Write, Edit, Grep, Glob, Bash
+model: sonnet
 skills:
   - karpathy-guidelines
 ---

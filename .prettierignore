@@ -6,6 +6,8 @@ ios/
 android/
 package-lock.json
 expo-env.d.ts
+# drizzle-kit çıktısı (npm run db:generate)
+src/db/migrations/
 # Şef/dokümantasyon ajanlarının alanı — biçimlendirici dokunmasın
 .claude/
 docs/
