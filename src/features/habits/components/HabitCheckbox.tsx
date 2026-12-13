@@ -5,7 +5,6 @@ import { Pressable, StyleSheet } from 'react-native';
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
-  useReducedMotion,
   withSequence,
   withSpring,
   withTiming,
@@ -40,7 +39,6 @@ export function HabitCheckbox({
   const { colors, spacing, radius } = useTheme();
   const [pending, setPending] = useState(false);
   const [burst, setBurst] = useState(0);
-  const reduceMotion = useReducedMotion();
   const fill = useSharedValue(checked ? 1 : 0);
   const scale = useSharedValue(1);
 
@@ -61,7 +59,7 @@ export function HabitCheckbox({
     onToggle()
       .then((done) => {
         if (done) {
-          if (!reduceMotion) setBurst((count) => count + 1);
+          setBurst((count) => count + 1);
           scale.value = withSequence(
             withTiming(PULSE_SCALE, { duration: PULSE_DURATION_MS }),
             withSpring(1),

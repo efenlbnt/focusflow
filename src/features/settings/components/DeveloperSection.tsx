@@ -7,6 +7,7 @@ import { db } from '@/db/client';
 import { useHabitsStore } from '@/features/habits';
 import { clearAllData, seedDemoData } from '@/features/stats/demoData';
 import { useTagsStore } from '@/features/tags';
+import { useSettingsStore } from '@/features/settings/settingsStore';
 import { Button } from '@/ui';
 
 import { SettingsRow } from './SettingsRow';
@@ -70,6 +71,16 @@ export function DeveloperSection() {
             variant="secondary"
             disabled={busy}
             onPress={() => confirmDevAction('clear')}
+          />
+        }
+      />
+      <SettingsRow
+        title={tSettings('dev.onboarding')}
+        control={
+          <Button
+            title={tSettings('dev.onboardingAction')}
+            variant="secondary"
+            onPress={() => useSettingsStore.getState().setOnboardingCompleted(false)}
           />
         }
       />

@@ -56,7 +56,7 @@ export function TimerRing({ state, now, size }: TimerRingProps) {
       color={color}
       accessibilityLabel={accessibilityLabel}
     >
-      {/* key=faz: faz değişince içerik yeniden bağlanır ve kısa bir çapraz geçişle belirir. */}
+      {/* key=faz: faz değişince içerik yeniden bağlanır ve kısa bir geçişle belirir (ilk açılışta da oynar). */}
       <Animated.View
         key={state.phase}
         entering={reduceMotion ? undefined : FadeIn.duration(PHASE_FADE_MS)}

@@ -1,1 +1,22 @@
-{}
+{
+  "pages": {
+    "focus": {
+      "title": "Focus",
+      "body": "Use the Pomodoro technique with tagged focus sessions. The timer stays accurate in the background."
+    },
+    "habits": {
+      "title": "Build your habits",
+      "body": "Check in every day and keep your streak alive. Small steps add up over time."
+    },
+    "stats": {
+      "title": "See your progress",
+      "body": "A weekly chart and a heatmap show what your effort adds up to.",
+      "notify": "Let us notify you when a phase ends and at your reminder time."
+    }
+  },
+  "indicator": "Page {{current}} of {{total}}",
+  "skip": "Skip",
+  "next": "Next",
+  "allowNotifications": "Allow notifications",
+  "notNow": "Not now"
+}

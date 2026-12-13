@@ -11,7 +11,7 @@ Durumlar: ⏳ Bekliyor · 🚧 Devam ediyor · ✅ Tamamlandı · ⏸️ Ertelen
 | 05 | Alışkanlık takibi | ✅ Tamamlandı | 2026-12-13 | Streak + tarih kapsamı %100, 3 saat diliminde test; gece yarısı geçişi testli. Ekran simülatörde açıldı, form simülatörde elle doldurulamadı (testle doğrulandı) |
 | 06 | İstatistikler | ✅ Tamamlandı | 2026-12-13 | Simülatörde demo veriyle doğrulandı (bar, donut, 365 günlük ısı haritası tek SVG); ekran görüntüleri docs/media |
 | 07 | Bildirimler ve ayarlar | ✅ Tamamlandı | 2026-12-13 | Dil değişimi simülatörde yeniden başlatmadan doğrulandı; JSON gidiş-dönüş testli. Hatırlatıcı bildirimi gerçek cihazda doğrulanmadı |
-| 08 | Onboarding ve görsel cila | ⏳ Bekliyor | | |
+| 08 | Onboarding ve görsel cila | ✅ Tamamlandı | 2026-12-13 | Onboarding simülatörde yalnızca ilk açılışta göründü ve tamamlandı. 60 fps cihazda gözle doğrulanmadı (animasyonlar Reanimated/UI thread) |
 | 09 | Testler, EAS build, README ve yayın | ⏳ Bekliyor | | |
 
 ## Alınan kararlar
@@ -41,6 +41,8 @@ Durumlar: ⏳ Bekliyor · 🚧 Devam ediyor · ✅ Tamamlandı · ⏸️ Ertelen
 - 2026-12-13 — Ayarlar: Zustand `persist` (kv-store); süre değişikliği idle fazda hemen, çalışan fazda sonraki fazda uygulanır. `ThemeProvider` kontrollü prop'larla store'a kök layout'ta bağlanır (`src/ui` → `src/features` bağımlılığı yok). Açılış, migration + ayar rehidrasyonu bitene kadar bekler (tema/dil titremesi yok).
 - 2026-12-13 — Yedekleme: JSON dışa aktarma (`expo-file-system` + `expo-sharing`), içe aktarma (`expo-document-picker`) elle yazılmış doğrulama (zod yok) + tek transaction; içe aktarma çalışan zamanlayıcıyı sıfırlar ve geçersiz seçili etiketi temizler.
 - 2026-12-13 — Otomatik sonraki faz kök abonelikle (`autoAdvance`); rehidrasyonla biten fazı ilerletmez; titreşimi ilerletirken kendisi verir.
+- 2026-12-13 — Onboarding: `Stack.Protected` guard (`onboardingCompleted`); bildirim izni son sayfada istenir, reddedilse de devam edilir. `__DEV__` ayarlarında "Onboarding'i sıfırla" (README görselleri için).
+- 2026-12-13 — EAS: `eas.json` (preview = APK), sürüm kaynağı `app.json` (1.0.0). Proje `@efenlbnt/focusflow` olarak bağlandı. `v*` tag'i CI'da Android APK build'ini tetikler (`EXPO_TOKEN` secret).
 - 2026-12-13 — Uygulama ikonu özgün (indigo zemin + odak halkası), SVG kaynaklarından `scripts/generate-icons.mjs` ile üretilir. Kimlik: `com.efenlbnt.focusflow`.
 
 ## Son oturum

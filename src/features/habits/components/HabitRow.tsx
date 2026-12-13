@@ -29,9 +29,9 @@ export type HabitRowProps = {
 const WEEK_DAYS = 7;
 // Kullanıcının seçtiği renk üzerine eklenen yarı saydam arka plan (onaltılık alfa ~%15).
 const ICON_BACKGROUND_ALPHA = '26';
-// Boş işaret kümesi paylaşılır; her render'da yeni Set oluşup gereksiz render tetiklenmesin.
 const POP_SCALE = 1.2;
 const POP_HALF_MS = 100;
+// Boş işaret kümesi paylaşılır; her render'da yeni Set oluşup gereksiz render tetiklenmesin.
 const EMPTY_DONE: ReadonlySet<string> = new Set();
 
 export function HabitRow({ habit, todayKey, onEdit, onOpenMenu }: HabitRowProps) {

@@ -98,6 +98,8 @@
     "error": "Something went wrong. Please try again.",
     "title": "Developer",
     "seedAction": "Load",
-    "clearAction": "Delete"
+    "clearAction": "Delete",
+    "onboarding": "Reset onboarding",
+    "onboardingAction": "Reset"
   }
 }

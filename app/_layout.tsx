@@ -25,6 +25,7 @@ export const unstable_settings = { anchor: '(tabs)' };
 
 function RootStack() {
   const { colors, scheme } = useTheme();
+  const onboardingCompleted = useSettingsStore((s) => s.onboardingCompleted);
 
   // MigrationGate'in altında çalışır: tablolar hazır, kaydedici ve etiketler güvenle başlar.
   useEffect(() => {
@@ -58,8 +59,14 @@ function RootStack() {
     <>
       <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
       <Stack screenOptions={{ contentStyle: { backgroundColor: colors.background } }}>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="(dev)" options={{ headerShown: false }} />
+        {/* Guard'lar ilk karede doğru rotayı seçer (sekmeler görünüp onboarding'e atlamaz); durum değişince router kendisi yönlendirir. */}
+        <Stack.Protected guard={!onboardingCompleted}>
+          <Stack.Screen name="onboarding" options={{ headerShown: false, gestureEnabled: false }} />
+        </Stack.Protected>
+        <Stack.Protected guard={onboardingCompleted}>
+          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          <Stack.Screen name="(dev)" options={{ headerShown: false }} />
+        </Stack.Protected>
       </Stack>
     </>
   );

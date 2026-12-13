@@ -1,6 +1,6 @@
 {
   "name": "focusflow",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "main": "expo-router/entry",
   "private": true,
   "scripts": {
@@ -10,6 +10,7 @@
     "web": "expo start --web",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
+    "build:apk": "eas build -p android --profile preview",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "jest",

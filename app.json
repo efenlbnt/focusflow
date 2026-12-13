@@ -2,13 +2,15 @@
   "expo": {
     "name": "FocusFlow",
     "slug": "focusflow",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "focusflow",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "bundleIdentifier": "com.efenlbnt.focusflow"
+      "bundleIdentifier": "com.efenlbnt.focusflow",
+      "buildNumber": "1",
+      "infoPlist": {}
     },
     "android": {
       "adaptiveIcon": {
@@ -18,7 +20,8 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.efenlbnt.focusflow"
+      "package": "com.efenlbnt.focusflow",
+      "versionCode": 1
     },
     "web": {
       "output": "static",
@@ -47,6 +50,17 @@
       "reactCompiler": true
     },
     "description": "A focus timer and habit tracker with Pomodoro sessions, streaks and statistics. Works fully offline.",
-    "primaryColor": "#4353C9"
+    "primaryColor": "#4353C9",
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "7ddad669-16af-4625-b529-f2418a06703e"
+      }
+    },
+    "owner": "efenlbnt"
   }
 }

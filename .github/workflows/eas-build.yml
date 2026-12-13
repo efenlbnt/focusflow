@@ -1,0 +1,24 @@
+name: EAS Build
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+jobs:
+  android-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      # --no-wait: the build runs on EAS servers; download the APK from the EAS dashboard.
+      # Attaching the APK to a GitHub Release is intentionally not automated (done manually).
+      - run: eas build -p android --profile preview --non-interactive --no-wait

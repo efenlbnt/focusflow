@@ -1,7 +1,8 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, {
   Easing,
+  runOnJS,
   useAnimatedStyle,
   useReducedMotion,
   useSharedValue,
@@ -58,14 +59,26 @@ export function ConfettiBurst({ trigger, color }: ConfettiBurstProps) {
   const { spacing } = useTheme();
   const reduceMotion = useReducedMotion();
   const progress = useSharedValue(1);
+  const [visible, setVisible] = useState(false);
+  const [seenTrigger, setSeenTrigger] = useState(trigger);
+
+  // Tetik artınca noktalar render sırasında açılır (efekt içinde setState gerekmez).
+  if (trigger !== seenTrigger) {
+    setSeenTrigger(trigger);
+    if (trigger !== 0 && !reduceMotion) setVisible(true);
+  }
 
   useEffect(() => {
     if (trigger === 0 || reduceMotion) return;
     progress.set(0);
-    progress.set(withTiming(1, { duration: DURATION_MS, easing: Easing.out(Easing.quad) }));
+    progress.set(
+      withTiming(1, { duration: DURATION_MS, easing: Easing.out(Easing.quad) }, (finished) => {
+        if (finished) runOnJS(setVisible)(false);
+      }),
+    );
   }, [trigger, reduceMotion, progress]);
 
-  if (reduceMotion) return null;
+  if (!visible) return null;
 
   return (
     <View

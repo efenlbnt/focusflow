@@ -98,6 +98,8 @@
     "error": "Bir şeyler ters gitti. Lütfen tekrar dene.",
     "title": "Geliştirici",
     "seedAction": "Yükle",
-    "clearAction": "Sil"
+    "clearAction": "Sil",
+    "onboarding": "Onboarding'i sıfırla",
+    "onboardingAction": "Sıfırla"
   }
 }

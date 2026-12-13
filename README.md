@@ -154,7 +154,7 @@ The test suite currently contains a single smoke test (`__tests__/focus-screen.t
 | 05  | [Habit tracking](docs/plan/05-aliskanlik-takibi.md)                | Done    |
 | 06  | [Statistics](docs/plan/06-istatistikler.md)                        | Done    |
 | 07  | [Notifications and settings](docs/plan/07-bildirim-ve-ayarlar.md)  | Done    |
-| 08  | [Onboarding and visual polish](docs/plan/08-onboarding-ve-cila.md) | Planned |
+| 08  | [Onboarding and visual polish](docs/plan/08-onboarding-ve-cila.md) | Done    |
 | 09  | [Tests, EAS build and release](docs/plan/09-test-build-yayin.md)   | Planned |
 
 The plan documents are written in Turkish.

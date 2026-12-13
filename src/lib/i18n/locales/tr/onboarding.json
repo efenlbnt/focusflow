@@ -1,1 +1,22 @@
-{}
+{
+  "pages": {
+    "focus": {
+      "title": "Odaklan",
+      "body": "Etiketli odak oturumlarıyla Pomodoro tekniğini uygula. Süre arka planda da doğru ilerler."
+    },
+    "habits": {
+      "title": "Alışkanlıklarını kur",
+      "body": "Her gün işaretle, serini koru. Küçük adımlar zamanla büyük fark yaratır."
+    },
+    "stats": {
+      "title": "İlerlemeni gör",
+      "body": "Haftalık grafik ve ısı haritasıyla emeğinin karşılığını gör.",
+      "notify": "Faz bitince ve hatırlatıcı saatinde haber verelim."
+    }
+  },
+  "indicator": "Sayfa {{current}} / {{total}}",
+  "skip": "Atla",
+  "next": "İleri",
+  "allowNotifications": "Bildirimlere izin ver",
+  "notNow": "Şimdi değil"
+}
