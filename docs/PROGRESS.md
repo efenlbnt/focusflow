@@ -12,7 +12,7 @@ Durumlar: ⏳ Bekliyor · 🚧 Devam ediyor · ✅ Tamamlandı · ⏸️ Ertelen
 | 06 | İstatistikler | ✅ Tamamlandı | 2026-12-13 | Simülatörde demo veriyle doğrulandı (bar, donut, 365 günlük ısı haritası tek SVG); ekran görüntüleri docs/media |
 | 07 | Bildirimler ve ayarlar | ✅ Tamamlandı | 2026-12-13 | Dil değişimi simülatörde yeniden başlatmadan doğrulandı; JSON gidiş-dönüş testli. Hatırlatıcı bildirimi gerçek cihazda doğrulanmadı |
 | 08 | Onboarding ve görsel cila | ✅ Tamamlandı | 2026-12-13 | Onboarding simülatörde yalnızca ilk açılışta göründü ve tamamlandı. 60 fps cihazda gözle doğrulanmadı (animasyonlar Reanimated/UI thread) |
-| 09 | Testler, EAS build, README ve yayın | 🚧 Devam ediyor | 2026-12-13 | Kapsam %89 satır + CI eşiği, README/CHANGELOG, GIF + 6 görsel. APK build EAS kuyruğunda; Release v1.0.0 build bitince |
+| 09 | Testler, EAS build, README ve yayın | ✅ Tamamlandı | 2026-12-13 | Release v1.0.0 + APK (EAS preview). Tag ile CI build EXPO_TOKEN yetki hatası verdi (token yanlış hesaptan); depo henüz private |
 
 ## Alınan kararlar
 <!-- Şef: önemli teknik kararları buraya tarihleriyle yaz (ör. "2026-12-01 — Grafik kütüphanesi olarak X seçildi, çünkü ...") -->
@@ -47,4 +47,6 @@ Durumlar: ⏳ Bekliyor · 🚧 Devam ediyor · ✅ Tamamlandı · ⏸️ Ertelen
 - 2026-12-13 — Uygulama ikonu özgün (indigo zemin + odak halkası), SVG kaynaklarından `scripts/generate-icons.mjs` ile üretilir. Kimlik: `com.efenlbnt.focusflow`.
 
 ## Son oturum
-<!-- Şef: her oturum sonunda 2-3 satırlık özet ve sıradaki adımı yaz -->
+- 2026-12-13 (gece, tek koşu): 9 adımın tamamı yürütüldü, her adım ayrı commit + yeşil CI. 421 test, satır kapsamı %89. v1.0.0 Release'i APK ile yayınlandı.
+- Kullanıcıya kalanlar: (1) Expo hesabında `efenlbnt` kişisel hesabından yeni bir access token oluşturup `gh secret set EXPO_TOKEN` ile güncellemek (tag ile CI build'i için); (2) portfolyo için depoyu public yapmak (README'deki APK bağlantısı ancak o zaman herkese açılır); (3) gerçek telefonda doğrulama: uygulama kapalıyken faz sonu bildirimi, günlük hatırlatıcı, Android'de bildirim sesi ayarı, animasyon akıcılığı.
+- Sıradaki: BACKLOG'daki fikirler (widget, Live Activity, senkron, web demo, backfill).
