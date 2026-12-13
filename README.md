@@ -148,7 +148,7 @@ The test suite currently contains a single smoke test (`__tests__/focus-screen.t
 | #   | Step                                                               | Status  |
 | --- | ------------------------------------------------------------------ | ------- |
 | 01  | [Project skeleton and CI](docs/plan/01-proje-iskeleti-ve-ci.md)    | Done    |
-| 02  | [Design system and theming](docs/plan/02-tasarim-sistemi.md)       | Planned |
+| 02  | [Design system and theming](docs/plan/02-tasarim-sistemi.md)       | Done    |
 | 03  | [Data layer (SQLite + Drizzle)](docs/plan/03-veri-katmani.md)      | Planned |
 | 04  | [Pomodoro timer](docs/plan/04-pomodoro-zamanlayici.md)             | Planned |
 | 05  | [Habit tracking](docs/plan/05-aliskanlik-takibi.md)                | Planned |

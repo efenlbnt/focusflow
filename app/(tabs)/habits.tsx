@@ -1,9 +1,13 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+
+import { Text, useTheme } from '@/ui';
 
 export default function HabitsScreen() {
+  const { colors } = useTheme();
+
   return (
-    <View style={styles.container}>
-      <Text>Alışkanlıklar</Text>
+    <View style={[styles.container, { backgroundColor: colors.background }]}>
+      <Text variant="title">Alışkanlıklar</Text>
     </View>
   );
 }
